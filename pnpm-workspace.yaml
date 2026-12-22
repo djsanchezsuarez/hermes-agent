@@ -37,9 +37,14 @@ minimumReleaseAge: 20160
 # file on users' machines.
 minimumReleaseAgeExclude:
   - pele@1.13.0  # the desktop diagram swap was parity-checked on it (math labels need 1.8.0+)
-  - cross-spawn@7.1.2  # GHSA-ghv9-86vm-4v8m (critical) + GHSA-m6qr-m48x-3xhh fixed in 7.1.0, GHSA-w3gc-668g-rf8f in 7.1.1; 7.1.2 fixes 7.1.0's Windows batch-file regression
+  - cross-spawn@7.1.2  # GHSA-ghv9-86vm-4v8m (critical) + GHSA-m6qr-m48x-3xhh fixed in 7.1.2; 7.1.2 fixes 7.1.0's Windows batch-file regression
   - tar@7.5.24  # GHSA-ph3c-p786-j4rp (high, non-finite PAX size); the other tar advisories need 8.x
   - '@nous-research/ui@0.19.2'  # 0.19.1 without the licensed font files (Collapse, Rules, Mondwest, Neuebit); same code
+  - '@typescript-eslint/typescript-estree@8.77.0'  # needed for minimatch vulnerability fix (GHSA...)
+  - jsdom@31.3.0  # fixes parse5 vulnerability (GHSA-wp8c-jm64-5g84) via parse5 >=8.1.1
+  - lru-cache@11.6.0  # jsdom@31.3.0 dependency
+  - tough-cookie@6.1.1  # jsdom@31.3.0 dependency
+  - whatwg-url@17.3.2  # jsdom@31.3.0 dependency
 
 overrides:
   '@electron/osx-sign>isbinaryfile': 5.0.7
@@ -64,8 +69,12 @@ overrides:
   tar: 7.5.24
   source-map-js: 1.3.0
   yaml: 2.9.1
-  vitest: 4.1.12
-  '@vitest/mocker': 4.1.12
+  vitest: 5.1.2
+  '@vitest/mocker': 5.1.2
+  jsdom: 31.3.0
+  '@typescript-eslint/eslint-plugin': 8.74.0
+  '@typescript-eslint/parser': 8.74.0
+  '@typescript-eslint/utils': 8.74.0
 
 allowBuilds:
   unicode-animations: false
